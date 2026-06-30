@@ -1,0 +1,70 @@
+{
+  "name": "@playcode/okf-lint",
+  "version": "1.0.0",
+  "description": "Linter for an OKF-style docs/ knowledge base: frontmatter, cross-links, generated indexes, staleness, and status - so docs stay findable by humans and agents.",
+  "keywords": [
+    "docs",
+    "documentation",
+    "linter",
+    "frontmatter",
+    "markdown",
+    "knowledge-base",
+    "okf",
+    "agents",
+    "ai",
+    "index"
+  ],
+  "homepage": "https://playcode.io/ai-website-builder",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/playcode/okf-lint.git"
+  },
+  "bugs": {
+    "url": "https://github.com/playcode/okf-lint/issues"
+  },
+  "license": "MIT",
+  "author": "Playcode (https://playcode.io)",
+  "type": "module",
+  "bin": {
+    "okf": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "okf": "tsx src/cli.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsgo --noEmit -p tsconfig.json",
+    "typecheck:tsc": "tsc --noEmit -p tsconfig.json",
+    "lint": "oxlint --fix src test && prettier --cache --write \"src/**/*.ts\" \"test/**/*.ts\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run test && npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.0",
+    "@typescript/native-preview": "7.0.0-dev.20260612.1",
+    "oxlint": "^1.69.0",
+    "prettier": "^3.7.4",
+    "tsx": "^4.20.5",
+    "typescript": "^5.7.3",
+    "vitest": "^4.1.0"
+  }
+}

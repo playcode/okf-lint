@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "promise", "node"],
+  "env": { "node": true },
+  "categories": { "correctness": "warn" },
+  "rules": {
+    "no-console": "off",
+    "typescript/no-explicit-any": "off",
+    "no-unused-vars": "warn"
+  },
+  "overrides": [
+    {
+      "files": ["test/**", "**/*.test.ts"],
+      "env": { "vitest": true }
+    }
+  ]
+}
