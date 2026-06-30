@@ -12,7 +12,7 @@ import { DEFAULT_STALE_DAYS, setRoots } from "./config.js";
 import { counts, formatHuman, formatJson } from "./report.js";
 import type { Finding } from "./types.js";
 
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 
 const HELP = `okf - OKF docs linter (v${VERSION})
 

@@ -1,6 +1,6 @@
 {
   "name": "@playcode/okf-lint",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Linter for an OKF-style docs/ knowledge base: frontmatter, cross-links, generated indexes, staleness, and status - so docs stay findable by humans and agents.",
   "keywords": [
     "docs",
