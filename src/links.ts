@@ -47,9 +47,7 @@ export function resolveTarget(
   // URL schemes (http:, https:, mailto:, tel:, ...). A relative path has no scheme.
   if (/^[a-z][a-z0-9+.-]*:/i.test(target)) return { skip: true };
 
-  const abs = target.startsWith("/")
-    ? join(REPO_ROOT, target)
-    : resolve(dirname(fromAbs), target);
+  const abs = target.startsWith("/") ? join(REPO_ROOT, target) : resolve(dirname(fromAbs), target);
   return { skip: false, resolvedAbs: abs, exists: existsSync(abs) };
 }
 

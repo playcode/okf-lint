@@ -43,9 +43,7 @@ export function frontmatterRules(doc: Doc): Finding[] {
 
   const type = fm.data.type;
   if (typeof type !== "string" || !type.trim()) {
-    out.push(
-      finding("type-missing", doc, "missing or empty `type`", fm.keyLines.type),
-    );
+    out.push(finding("type-missing", doc, "missing or empty `type`", fm.keyLines.type));
   }
 
   // Archived docs are frozen and out of the active KB - they need `type` (for filtering)

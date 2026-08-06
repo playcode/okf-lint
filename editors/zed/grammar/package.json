@@ -1,0 +1,8 @@
+{
+  "name": "tree-sitter-okf-d",
+  "version": "1.0.0",
+  "description": "tree-sitter grammar for the okf-d diagram DSL (@playcode/okf-lint)",
+  "type": "commonjs",
+  "license": "MIT",
+  "tree-sitter": [{ "scope": "source.okf-d", "file-types": ["okf-d"] }]
+}

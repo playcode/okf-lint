@@ -45,8 +45,7 @@ export function buildIndex(dir: string): string {
     if (!entry.name.toLowerCase().endsWith(".md") || isReserved(full)) continue;
     const fm = parseFrontmatter(readDoc(full));
     const title = deriveTitle(fm, full);
-    const desc =
-      typeof fm.data.description === "string" ? fm.data.description.trim() : "";
+    const desc = typeof fm.data.description === "string" ? fm.data.description.trim() : "";
     docLines.push(`* ${mdLink(title, entry.name)}${desc ? ` - ${desc}` : ""}`);
   }
 
@@ -61,9 +60,7 @@ export function buildIndex(dir: string): string {
 /** Build a markdown link, escaping the text and protecting a destination with spaces/parens. */
 export function mdLink(text: string, href: string): string {
   const safeText = text.replace(/([\\[\]])/g, "\\$1");
-  const safeHref = /[ ()<>]/.test(href)
-    ? `<${href.replace(/[<>]/g, "")}>`
-    : href;
+  const safeHref = /[ ()<>]/.test(href) ? `<${href.replace(/[<>]/g, "")}>` : href;
   return `[${safeText}](${safeHref})`;
 }
 
@@ -82,9 +79,7 @@ function describeSubdir(dir: string): string {
 }
 
 /** Find an existing index file in a dir, case-insensitively (catches INDEX.md on any FS). */
-export function existingIndexFile(
-  dir: string,
-): { path: string; content: string } | null {
+export function existingIndexFile(dir: string): { path: string; content: string } | null {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (entry.isFile() && /^index\.md$/i.test(entry.name)) {
       const path = join(dir, entry.name);
@@ -100,20 +95,14 @@ export function existingIndexFile(
  * guard against the case-insensitive INDEX.md/index.md collision that once
  * clobbered a hand-authored file.
  */
-export function regenerateIndexes(
-  mode: IndexMode,
-  root: string = DOCS_ROOT,
-): IndexResult {
+export function regenerateIndexes(mode: IndexMode, root: string = DOCS_ROOT): IndexResult {
   const dirs = collectDirs(root).filter((d) => shouldIndexDir(d, root));
   const changed: string[] = [];
   const skipped: string[] = [];
 
   for (const dir of dirs) {
     const existing = existingIndexFile(dir);
-    if (
-      existing &&
-      !isGeneratedMarker(existing.content.split("\n", 1)[0] ?? "")
-    ) {
+    if (existing && !isGeneratedMarker(existing.content.split("\n", 1)[0] ?? "")) {
       skipped.push(relative(REPO_ROOT, existing.path));
       continue;
     }

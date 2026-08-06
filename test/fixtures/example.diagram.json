@@ -1,0 +1,119 @@
+{
+  "title": "OKF Diagrams - example",
+  "caption": "A small showcase of every node kind: boxes with roles, a cluster inventory, a flow chain, an ER table with field-level arrows, instance boxes, and a ranked tree.",
+  "legend": [
+    { "role": "purple", "text": "product surface" },
+    { "role": "teal", "text": "service" },
+    { "role": "amber", "text": "storage" },
+    { "line": "flow", "text": "flow" },
+    { "line": "fk", "text": "FK (child -> parent)" }
+  ],
+  "sections": [
+    {
+      "id": "flow",
+      "label": "1 - A request flow",
+      "nav": "1-Flow",
+      "body": {
+        "kind": "group",
+        "layout": "colS",
+        "children": [
+          {
+            "kind": "group",
+            "layout": "row",
+            "children": [
+              { "kind": "box", "id": "user", "role": "purple", "name": "User", "lines": ["clicks a button"] },
+              { "kind": "box", "id": "api", "role": "teal", "name": "API", "lines": [":8080 - validates"] },
+              { "kind": "box", "id": "queue", "role": "amber", "name": "Queue", "lines": ["at-least-once"] },
+              { "kind": "box", "id": "worker", "role": "teal", "name": "Worker", "lines": ["idempotent consumer"] }
+            ]
+          },
+          {
+            "kind": "cluster",
+            "heading": "Storage - an inventory cluster (no internal arrows)",
+            "sub": "10.0.0.5 - pg 5432 / s3 9000",
+            "layout": "row",
+            "children": [
+              { "kind": "box", "id": "pg", "role": "green", "name": "Postgres", "lines": ["rows of record"] },
+              { "kind": "box", "id": "s3", "role": "amber", "name": "S3", "lines": ["the bytes"] }
+            ]
+          },
+          { "kind": "note", "text": "The flow reads left to right; the worker writes to both stores." }
+        ]
+      }
+    },
+    {
+      "id": "er",
+      "label": "2 - Data model (arrows = FK, field-level endpoints)",
+      "nav": "2-ER",
+      "body": {
+        "kind": "group",
+        "layout": "rowT",
+        "children": [
+          {
+            "kind": "table",
+            "id": "T_acc",
+            "role": "blue",
+            "name": "Account",
+            "fields": [
+              { "id": "f_acc_uid", "text": "uid: UUID PK" },
+              { "text": "name: string" }
+            ]
+          },
+          {
+            "kind": "table",
+            "id": "T_proj",
+            "role": "red",
+            "name": "Project",
+            "fields": [
+              { "text": "uid: UUID PK" },
+              { "id": "f_proj_acc", "text": "accountUid: UUID" }
+            ]
+          },
+          {
+            "kind": "group",
+            "layout": "col",
+            "children": [
+              { "kind": "inst", "id": "i_acc", "role": "blue", "name": "Account 1" },
+              { "kind": "inst", "id": "i_proj", "role": "red", "name": "Project 7", "lines": ["belongs to Account 1"] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tree",
+      "label": "3 - Ranked tree (all arrows point up)",
+      "nav": "3-Tree",
+      "body": {
+        "kind": "group",
+        "layout": "ranks",
+        "children": [
+          {
+            "kind": "group",
+            "layout": "rankrow",
+            "children": [{ "kind": "box", "id": "root", "role": "gray", "name": "Root" }]
+          },
+          {
+            "kind": "group",
+            "layout": "rankrow",
+            "children": [
+              { "kind": "box", "id": "a", "role": "yellow", "name": "Child A" },
+              { "kind": "box", "id": "b", "role": "yellow", "name": "Child B" }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    { "from": "user", "to": "api", "role": "purple", "label": "HTTPS" },
+    { "from": "api", "to": "queue", "role": "teal", "label": "enqueue" },
+    { "from": "queue", "to": "worker", "role": "amber" },
+    { "from": "worker", "to": "pg", "role": "green", "label": "UPSERT", "ex": "b", "en": "t" },
+    { "from": "worker", "to": "s3", "role": "amber", "label": "PUT", "ex": "b", "en": "t" },
+    { "from": "f_proj_acc", "to": "f_acc_uid", "role": "fk" },
+    { "from": "i_proj", "to": "i_acc", "role": "fk", "ex": "t", "en": "b" },
+    { "from": "a", "to": "root", "role": "fk", "ex": "t", "en": "b" },
+    { "from": "b", "to": "root", "role": "fk", "ex": "t", "en": "b" }
+  ]
+}

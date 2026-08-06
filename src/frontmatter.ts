@@ -87,10 +87,7 @@ function parseScalar(raw: string): string | string[] {
 
 /** Strip wrapping quotes only when the whole scalar is balanced-wrapped. */
 function unquote(s: string): string {
-  if (
-    s.length >= 2 &&
-    ((s[0] === '"' && s.at(-1) === '"') || (s[0] === "'" && s.at(-1) === "'"))
-  ) {
+  if (s.length >= 2 && ((s[0] === '"' && s.at(-1) === '"') || (s[0] === "'" && s.at(-1) === "'"))) {
     return s.slice(1, -1);
   }
   return s;
@@ -109,11 +106,7 @@ export function serializeScalar(value: string): string {
  * are written by humans. Idempotent: a second run is a no-op because the file then
  * has a non-empty type and the caller skips it.
  */
-export function upsertType(
-  content: string,
-  fm: Frontmatter,
-  type: string,
-): string {
+export function upsertType(content: string, fm: Frontmatter, type: string): string {
   const typeLine = `type: ${serializeScalar(type)}`;
   if (!fm.hadFrontmatter) {
     return ["---", typeLine, "---", "", normalize(content)].join("\n");
@@ -132,13 +125,7 @@ export function insertKeyIfAbsent(
 ): string | null {
   if (key in fm.data) return null;
   if (!fm.hadFrontmatter) {
-    return [
-      "---",
-      `${key}: ${serializeScalar(value)}`,
-      "---",
-      "",
-      normalize(content),
-    ].join("\n");
+    return ["---", `${key}: ${serializeScalar(value)}`, "---", "", normalize(content)].join("\n");
   }
   const lines = normalize(content).split("\n");
   // Insert just before the closing delimiter of the frontmatter block.

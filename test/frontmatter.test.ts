@@ -10,9 +10,7 @@ import {
 
 describe("parseFrontmatter", () => {
   it("parses type + description", () => {
-    const fm = parseFrontmatter(
-      "---\ntype: guide\ndescription: Hello world\n---\n\n# Title\n",
-    );
+    const fm = parseFrontmatter("---\ntype: guide\ndescription: Hello world\n---\n\n# Title\n");
     expect(fm.hadFrontmatter).toBe(true);
     expect(fm.data.type).toBe("guide");
     expect(fm.data.description).toBe("Hello world");
@@ -20,9 +18,7 @@ describe("parseFrontmatter", () => {
   });
 
   it("strips a BOM and normalizes CRLF", () => {
-    const fm = parseFrontmatter(
-      "﻿---\r\ntype: adr\r\ndescription: x\r\n---\r\n\r\nbody",
-    );
+    const fm = parseFrontmatter("﻿---\r\ntype: adr\r\ndescription: x\r\n---\r\n\r\nbody");
     expect(fm.hadFrontmatter).toBe(true);
     expect(fm.data.type).toBe("adr");
     expect(fm.data.description).toBe("x");
@@ -39,9 +35,7 @@ describe("parseFrontmatter", () => {
   });
 
   it("detects duplicate keys (silent last-wins corruption signal)", () => {
-    const fm = parseFrontmatter(
-      "---\ntype: guide\ntype: adr\ndescription: x\n---\n",
-    );
+    const fm = parseFrontmatter("---\ntype: guide\ntype: adr\ndescription: x\n---\n");
     expect(fm.duplicateKeys).toContain("type");
     expect(fm.data.type).toBe("adr"); // last wins
   });
@@ -53,9 +47,7 @@ describe("parseFrontmatter", () => {
   });
 
   it("parses flow-list tags and unquotes scalars", () => {
-    const fm = parseFrontmatter(
-      '---\ntype: guide\ndescription: "x"\ntags: [sky, storage]\n---\n',
-    );
+    const fm = parseFrontmatter('---\ntype: guide\ndescription: "x"\ntags: [sky, storage]\n---\n');
     expect(fm.data.description).toBe("x");
     expect(fm.data.tags).toEqual(["sky", "storage"]);
   });
@@ -93,42 +85,26 @@ describe("upsertType", () => {
 describe("insertKeyIfAbsent", () => {
   it("adds a key when absent", () => {
     const src = "---\ntype: guide\ndescription: x\n---\n";
-    const out = insertKeyIfAbsent(
-      src,
-      parseFrontmatter(src),
-      "status",
-      "archived",
-    );
+    const out = insertKeyIfAbsent(src, parseFrontmatter(src), "status", "archived");
     expect(parseFrontmatter(out!).data.status).toBe("archived");
   });
 
   it("returns null when the key is already present", () => {
     const src = "---\ntype: guide\nstatus: active\n---\n";
-    expect(
-      insertKeyIfAbsent(src, parseFrontmatter(src), "status", "archived"),
-    ).toBeNull();
+    expect(insertKeyIfAbsent(src, parseFrontmatter(src), "status", "archived")).toBeNull();
   });
 });
 
 describe("deriveTitle", () => {
   it("prefers explicit title, then H1, then filename", () => {
     expect(
-      deriveTitle(
-        parseFrontmatter("---\ntype: guide\ntitle: Explicit\n---\n# H1\n"),
-        "/a/b.md",
-      ),
+      deriveTitle(parseFrontmatter("---\ntype: guide\ntitle: Explicit\n---\n# H1\n"), "/a/b.md"),
     ).toBe("Explicit");
+    expect(deriveTitle(parseFrontmatter("---\ntype: guide\n---\n# From H1\n"), "/a/b.md")).toBe(
+      "From H1",
+    );
     expect(
-      deriveTitle(
-        parseFrontmatter("---\ntype: guide\n---\n# From H1\n"),
-        "/a/b.md",
-      ),
-    ).toBe("From H1");
-    expect(
-      deriveTitle(
-        parseFrontmatter("---\ntype: guide\n---\nno heading\n"),
-        "/a/my-file.md",
-      ),
+      deriveTitle(parseFrontmatter("---\ntype: guide\n---\nno heading\n"), "/a/my-file.md"),
     ).toBe("my-file");
   });
 });

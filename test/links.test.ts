@@ -61,13 +61,7 @@ describe("extractLinks", () => {
     ].join("\n");
     const targets = extractLinks(src).map((l) => l.target);
     expect(targets).toEqual(
-      expect.arrayContaining([
-        "./a.md",
-        "./pic.png",
-        "sky/11-storage",
-        "./ref.md",
-        "./a b.md",
-      ]),
+      expect.arrayContaining(["./a.md", "./pic.png", "sky/11-storage", "./ref.md", "./a b.md"]),
     );
   });
 
@@ -95,9 +89,7 @@ describe("resolveTarget", () => {
 
   it("resolves absolute links against repo root", () => {
     expect(resolveTarget("/CLAUDE.md", "inline", from).exists).toBe(true);
-    expect(resolveTarget("/does-not-exist-xyz.md", "inline", from).exists).toBe(
-      false,
-    );
+    expect(resolveTarget("/does-not-exist-xyz.md", "inline", from).exists).toBe(false);
   });
 
   it("resolves relative links against the linking file", () => {
@@ -106,12 +98,10 @@ describe("resolveTarget", () => {
   });
 
   it("resolves wikilinks against docs root, adding .md, stripping alias/anchor", () => {
-    expect(
-      resolveTarget("README", "wikilink", join(DOCS_ROOT, "x.md")).resolvedAbs,
-    ).toBe(join(DOCS_ROOT, "README.md"));
-    expect(resolveTarget("sky/does-not-exist", "wikilink", from).exists).toBe(
-      false,
+    expect(resolveTarget("README", "wikilink", join(DOCS_ROOT, "x.md")).resolvedAbs).toBe(
+      join(DOCS_ROOT, "README.md"),
     );
+    expect(resolveTarget("sky/does-not-exist", "wikilink", from).exists).toBe(false);
     expect(resolveTarget("README|alias", "wikilink", from).resolvedAbs).toBe(
       join(DOCS_ROOT, "README.md"),
     );
@@ -123,9 +113,7 @@ describe("resolveTarget", () => {
 
   it("verifies out-of-docs (code) targets on the filesystem", () => {
     expect(resolveTarget("/package.json", "inline", from).exists).toBe(true);
-    expect(resolveTarget("/no/such/file.ts", "inline", from).exists).toBe(
-      false,
-    );
+    expect(resolveTarget("/no/such/file.ts", "inline", from).exists).toBe(false);
   });
 
   it("does not falsely resolve relative to REPO_ROOT", () => {

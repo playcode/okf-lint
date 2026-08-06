@@ -21,3 +21,18 @@ export { precommit } from "./precommit.js";
 export { counts, formatHuman, formatJson } from "./report.js";
 export { parseFrontmatter } from "./frontmatter.js";
 export type { Doc, Finding, Frontmatter, RuleId, Severity } from "./types.js";
+export { buildDiagrams, walkDiagramSources, targetPathFor } from "./diagram/build.js";
+export type { DiagramMode, DiagramResult, DiagramError } from "./diagram/build.js";
+export { parseDiagramMd } from "./diagram/dsl.js";
+export { exportImages } from "./diagram/images.js";
+export type { ImageTheme, ImagesResult } from "./diagram/images.js";
+export { renderDiagramHtml, generatedMarker, RUNTIME_VERSION } from "./diagram/template.js";
+export { validateDiagram } from "./diagram/validate.js";
+export type {
+  DiagramModel,
+  DiagramNode,
+  DiagramEdge,
+  DiagramSection,
+  DiagramRole,
+  DiagramLayout,
+} from "./diagram/types.js";

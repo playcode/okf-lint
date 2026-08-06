@@ -1,6 +1,7 @@
 /** Soft-convention rules: taxonomy, status lifecycle, structure. All warnings. */
 
 import { inferType, STATUS_ENUM, TYPE_TAXONOMY } from "../config.js";
+import { stripCode } from "../markdown.js";
 import type { Doc, Finding } from "../types.js";
 import { finding } from "./helpers.js";
 
@@ -52,11 +53,7 @@ export function conventionRules(doc: Doc): Finding[] {
   }
 
   // archive/ docs should carry a lifecycle status (archived, or superseded if applicable).
-  if (
-    /(^|\/)archive\//.test(doc.relPath) &&
-    status !== "archived" &&
-    status !== "superseded"
-  ) {
+  if (/(^|\/)archive\//.test(doc.relPath) && status !== "archived" && status !== "superseded") {
     out.push(
       finding(
         "archive-status-missing",
@@ -81,16 +78,11 @@ export function conventionRules(doc: Doc): Finding[] {
     );
   }
 
-  // Multiple H1s muddy the derived title.
-  const h1Count = (fm.body.match(/^#\s+/gm) ?? []).length;
+  // Multiple H1s muddy the derived title. Count on the code-stripped body:
+  // `# comment` lines inside fenced bash blocks are not headings.
+  const h1Count = (stripCode(fm.body).match(/^#\s+/gm) ?? []).length;
   if (h1Count > 1) {
-    out.push(
-      finding(
-        "multiple-h1",
-        doc,
-        `${h1Count} H1 headings; a doc should have exactly one`,
-      ),
-    );
+    out.push(finding("multiple-h1", doc, `${h1Count} H1 headings; a doc should have exactly one`));
   }
 
   return out;

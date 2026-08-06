@@ -1,3 +1,6 @@
 node_modules
 dist
 *.log
+
+# Zed copies the grammar here when installing the dev extension
+editors/zed/grammars/

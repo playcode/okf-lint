@@ -1,21 +1,10 @@
-import {
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import {
-  buildIndex,
-  existingIndexFile,
-  mdLink,
-  regenerateIndexes,
-} from "../src/index-gen.js";
+import { buildIndex, existingIndexFile, mdLink, regenerateIndexes } from "../src/index-gen.js";
 
 let root: string;
 const doc = (type: string, desc: string, body = "") =>
@@ -44,9 +33,7 @@ describe("buildIndex", () => {
 
 describe("mdLink", () => {
   it("escapes brackets in text and wraps spaced/paren hrefs in angle brackets", () => {
-    expect(mdLink("Cost [final]", "cost.md")).toBe(
-      "[Cost \\[final\\]](cost.md)",
-    );
+    expect(mdLink("Cost [final]", "cost.md")).toBe("[Cost \\[final\\]](cost.md)");
     expect(mdLink("X", "a b (1).md")).toBe("[X](<a b (1).md>)");
   });
 });
@@ -79,10 +66,7 @@ describe("regenerateIndexes", () => {
 
   it("skips chronological log folders", () => {
     mkdirSync(join(root, "daily", "2026", "06"), { recursive: true });
-    writeFileSync(
-      join(root, "daily", "2026", "06", "15.md"),
-      doc("daily", "A day"),
-    );
+    writeFileSync(join(root, "daily", "2026", "06", "15.md"), doc("daily", "A day"));
     const res = regenerateIndexes("write", root);
     // No index.md generated inside daily/ or its date shards.
     expect(res.changed.some((p) => p.includes("daily"))).toBe(false);

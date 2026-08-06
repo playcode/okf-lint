@@ -22,7 +22,8 @@ export type RuleId =
   | "multiple-h1"
   | "link-dangling"
   | "index-not-generated"
-  | "index-stale";
+  | "index-stale"
+  | "diagram-invalid";
 
 export interface Finding {
   ruleId: RuleId;

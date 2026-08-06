@@ -1,0 +1,11 @@
+id = "okf-d"
+name = "OKF Diagrams (okf-d)"
+version = "0.1.0"
+schema_version = 1
+authors = ["Playcode <ruslan@playcode.io>"]
+description = "Syntax highlighting for the okf-d diagram DSL used by @playcode/okf-lint - inside ```okf-d fences in markdown, and in standalone .okf-d files."
+repository = "https://github.com/playcode/okf-lint"
+
+[grammars.okf_d]
+repository = "file:///Users/ruslan/.local/share/tree-sitter-okf-d"
+rev = "479720a35a27e959c3a627e6153a8dd6bfe12235"

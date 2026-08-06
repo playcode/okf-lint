@@ -21,9 +21,7 @@ export function staleDocs(days: number, now: Date = new Date()): StaleEntry[] {
   for (const doc of loadAllDocs()) {
     const date = lastCommitDate(doc.absPath);
     if (!date) continue; // uncommitted / unknown: not "stale", just untracked
-    const ageDays = Math.floor(
-      (now.getTime() - new Date(date).getTime()) / DAY_MS,
-    );
+    const ageDays = Math.floor((now.getTime() - new Date(date).getTime()) / DAY_MS);
     if (ageDays > days) out.push({ file: doc.relPath, date, ageDays });
   }
   return out.sort((a, b) => (b.ageDays ?? 0) - (a.ageDays ?? 0));

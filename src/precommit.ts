@@ -3,6 +3,7 @@
 import { resolve } from "node:path";
 
 import { REPO_ROOT } from "./config.js";
+import { buildDiagrams } from "./diagram/build.js";
 import { loadEveryMarkdown, loadStagedDocs } from "./doc.js";
 import { add, stagedRemovedDocPaths } from "./git.js";
 import { regenerateIndexes } from "./index-gen.js";
@@ -44,9 +45,21 @@ export function precommit(): Finding[] {
   const idx = regenerateIndexes("write");
   if (idx.changed.length) add(idx.changed);
 
-  // 2. Validate staged docs (outbound) + inbound links to removed docs.
+  // 2. Keep generated diagram canvases fresh and stage any that changed.
+  //    A broken diagram source is an error and blocks the commit.
+  const dg = buildDiagrams("write");
+  if (dg.built.length) add(dg.built);
+  const diagramFindings: Finding[] = dg.errors.map((e) => ({
+    ruleId: "diagram-invalid",
+    severity: "error",
+    file: e.file,
+    message: e.message,
+  }));
+
+  // 3. Validate staged docs (outbound) + inbound links to removed docs.
   const staged = loadStagedDocs();
   return [
+    ...diagramFindings,
     ...lintDocs(staged),
     ...lintLinks(staged),
     ...reverseRenameFindings(stagedRemovedDocPaths()),

@@ -2,8 +2,7 @@
 
 import type { Finding } from "./types.js";
 
-const COLOR =
-  Boolean(process.stdout.isTTY) && !process.env.NO_COLOR && !process.env.CI;
+const COLOR = Boolean(process.stdout.isTTY) && !process.env.NO_COLOR && !process.env.CI;
 
 const c = {
   red: (s: string) => (COLOR ? `\x1b[31m${s}\x1b[0m` : s),

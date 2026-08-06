@@ -4,11 +4,7 @@ import { writeFileSync } from "node:fs";
 
 import { inferType } from "./config.js";
 import { loadAllDocs } from "./doc.js";
-import {
-  insertKeyIfAbsent,
-  parseFrontmatter,
-  upsertType,
-} from "./frontmatter.js";
+import { insertKeyIfAbsent, parseFrontmatter, upsertType } from "./frontmatter.js";
 import { regenerateIndexes } from "./index-gen.js";
 
 export interface FixResult {

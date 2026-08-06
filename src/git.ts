@@ -54,11 +54,7 @@ export function stagedRemovedDocPaths(): string[] {
     const parts = line.split("\t");
     const status = parts[0];
     const oldPath = parts[1];
-    if (
-      !oldPath ||
-      !oldPath.startsWith("docs/") ||
-      !oldPath.toLowerCase().endsWith(".md")
-    )
+    if (!oldPath || !oldPath.startsWith("docs/") || !oldPath.toLowerCase().endsWith(".md"))
       continue;
     if (status.startsWith("D") || status.startsWith("R")) removed.push(oldPath);
   }
@@ -72,14 +68,7 @@ export function stagedRemovedDocPaths(): string[] {
 export function lastCommitDate(absPath: string): string | null {
   const rel = relative(REPO_ROOT, absPath);
   try {
-    const out = git([
-      "log",
-      "-1",
-      "--follow",
-      "--format=%cs",
-      "--",
-      rel,
-    ]).trim();
+    const out = git(["log", "-1", "--follow", "--format=%cs", "--", rel]).trim();
     return out || null;
   } catch {
     return null;

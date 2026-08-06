@@ -103,8 +103,7 @@ export function extractLinks(content: string): ExtractedLink[] {
     }
 
     const ref = REF_DEF.exec(line);
-    if (ref)
-      out.push({ kind: "refdef", target: cleanDest(ref[1]), line: lineNo });
+    if (ref) out.push({ kind: "refdef", target: cleanDest(ref[1]), line: lineNo });
   });
 
   return out;
