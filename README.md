@@ -86,6 +86,21 @@ same source:
 |---|---|
 | <img src="examples/orders.diagram.dark.png" alt="dark theme" width="420"> | <img src="examples/orders.diagram.light.png" alt="light theme" width="420"> |
 
+### ...or a whole document
+
+Set `render: doc` and the same source becomes a **page** instead of a board:
+ordinary markdown - headings, tables, ordered and nested lists, code fences,
+blockquotes, links - with routed diagrams dropped in wherever a picture
+explains it faster than a paragraph. Souped-up markdown, one file in, one
+self-contained page out.
+
+<img src="examples/runbook.doc.dark.png" alt="Doc mode: an on-call runbook with a table, a checklist, a shell snippet and an inline routed diagram" width="820">
+
+<sup>Rendered from <a href="examples/runbook.diagram.md"><code>examples/runbook.diagram.md</code></a> - the diagram
+in the middle is an <code>okf-d</code> block sitting between a code fence and a blockquote.</sup>
+
+### How the arrows work
+
 The arrows are not in the source. The renderer routes them: orthogonal elbows
 that never cross a box, ports spread along shared sides, parallel runs kept in
 separate lanes, and labels placed where they cover nothing - and

@@ -203,6 +203,7 @@ export function parseDiagramMd(
   const edges: DiagramEdge[] = [];
   const legend: LegendItem[] = [];
   let pendingProse: string[] = []; // doc mode: prose lines since the last fence
+  const intro: DocBlock[] = []; // doc mode: lead content before the first section
 
   let i = 0;
   let sawFence = false;
@@ -231,10 +232,15 @@ export function parseDiagramMd(
         block.push({ no: j + 1 + off, indent: indentSpaces / 2, text: trimmed });
       }
       const before = sections.length;
+      const isFirst = before === 0;
       parseBlock(block, sections, edges, legend, errors, doc);
       if (doc && sections.length > before && pendingProse.length) {
         const blocks = proseToBlocks(pendingProse);
-        if (blocks.length) sections[sections.length - 1].prose = blocks;
+        // lead content belongs to the PAGE, not to its first section
+        if (blocks.length) {
+          if (isFirst) intro.push(...blocks);
+          else sections[sections.length - 1].prose = blocks;
+        }
         pendingProse = [];
       }
       i = end + 1;
@@ -280,6 +286,7 @@ export function parseDiagramMd(
   const model: DiagramModel = { title, sections, edges };
   if (doc) {
     model.render = "doc";
+    if (intro.length) model.intro = intro;
     const outro = proseToBlocks(pendingProse);
     if (outro.length) model.outro = outro;
   } else if (captionParts.length) model.caption = captionParts.join(" ");

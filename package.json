@@ -1,6 +1,6 @@
 {
   "name": "@playcode/okf-lint",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Linter for an OKF-style docs/ knowledge base: frontmatter, cross-links, generated indexes, staleness, status - plus OKF Diagrams: compact diagram sources (okf-d DSL or JSON) rendered to self-contained interactive HTML canvases.",
   "keywords": [
     "docs",

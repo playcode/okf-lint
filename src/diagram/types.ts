@@ -168,6 +168,8 @@ export interface DiagramModel {
   /** "canvas" (default): infinite pan/zoom board. "doc": flowing page with prose. */
   render?: "canvas" | "doc";
   legend?: LegendItem[];
+  /** Doc mode: lead content between the H1 and the first section. */
+  intro?: DocBlock[];
   sections: DiagramSection[];
   edges: DiagramEdge[];
   /** Doc mode: flowing content after the last section. */

@@ -191,6 +191,7 @@ export function emitDiagramMd(model: DiagramModel, description: string): string 
   out.push("---", "");
   out.push(`# ${model.title}`, "");
   if (model.caption) out.push(model.caption, "");
+  if (model.intro?.length) emitDocBlocks(model.intro, out);
 
   model.sections.forEach((sec, i) => {
     if (sec.prose?.length) emitDocBlocks(sec.prose, out);

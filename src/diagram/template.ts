@@ -320,6 +320,7 @@ function render(){
   var t=dv('ttl'); t.textContent=MODEL.title; content.appendChild(t);
   if(MODEL.caption){ var c=dv('cap'); c.textContent=MODEL.caption; content.appendChild(c); }
   if(MODEL.legend&&MODEL.legend.length) content.appendChild(renderLegend(MODEL.legend));
+  if(MODEL.intro&&MODEL.intro.length) content.appendChild(renderProse(MODEL.intro));
   MODEL.sections.forEach(function(sec){
     var wrap=dv('section'); wrap.id='sec-'+sec.id;
     var lab=dv('sec-label'); lab.textContent=sec.label; wrap.appendChild(lab);

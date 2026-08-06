@@ -218,25 +218,29 @@ describe("doc mode", () => {
     return parseDiagramMd(fm.body, fm.rawLines.length + 2, { render: "doc" });
   };
 
-  it("attaches prose to the following section; trailing prose becomes the outro", () => {
+  it("splits lead content into a page intro, per-section prose, and an outro", () => {
     const r = parseDoc();
     expect(r.errors).toEqual([]);
     const m = r.model!;
     expect(m.render).toBe("doc");
-    const s1 = m.sections[0];
-    expect(s1.prose![0]).toEqual({
+
+    // content before the FIRST section belongs to the page, not to section 1
+    expect(m.intro![0]).toEqual({
       kind: "p",
       text: "This intro paragraph belongs to the first section. It mentions `sky-stored` and **one daemon per host**.",
     });
-    const table = s1.prose!.find((b) => b.kind === "dtable") as {
+    const table = m.intro!.find((b) => b.kind === "dtable") as {
       header: string[];
       rows: string[][];
     };
     expect(table.header).toEqual(["Tier", "Latency", "Owner"]);
     expect(table.rows).toHaveLength(3);
-    const s2 = m.sections[1];
-    expect(s2.prose!.some((b) => b.kind === "ul" && b.items.length === 2)).toBe(true);
-    expect(m.outro![0].kind).toBe("p");
+    expect(m.sections[0].prose).toBeUndefined();
+
+    // content between two fences attaches to the section that follows it
+    expect(m.sections[1].prose!.some((b) => b.kind === "ul" && b.items.length === 2)).toBe(true);
+
+    // trailing content becomes the outro, with the full markdown vocabulary
     const kinds = m.outro!.map((b) => b.kind);
     expect(kinds).toContain("quote");
     expect(kinds).toContain("hr");

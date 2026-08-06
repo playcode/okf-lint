@@ -5,6 +5,13 @@ description: Example okf-d source - an order pipeline, its data model, and the d
 
 # Orders platform
 
+<!-- okf-d:preview -->
+![okf-d preview](orders.diagram.dark.png)
+
+**[Open the interactive canvas](orders.diagram.html)** - pan, zoom, hover a box to
+spotlight its arrows, switch theme. Regenerate both with `okf diagram --images`.
+<!-- /okf-d:preview -->
+
 How a customer order travels from the storefront to a shipped parcel, the tables behind it, and what happens when a payment fails.
 
 ```okf-d
