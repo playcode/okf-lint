@@ -1,5 +1,7 @@
 # @playcode/okf-lint
 
+[![OKF BundleDex](https://bundledex.net/static-badge.svg)](https://bundledex.net)
+
 **Docs your agents can navigate, and diagrams that draw themselves.** A linter
 for an OKF-style `docs/` knowledge base - plus **OKF Diagrams**, which turns a
 compact text source into an interactive, themed, self-contained architecture
